@@ -112,6 +112,26 @@ class ScriptTests(unittest.TestCase):
         self.assertEqual(coverage_issues, [])
         self.assertIn("non-scoring", summary["disclaimer"])
 
+    def test_coverage_reports_invalid_scalar_fields(self) -> None:
+        registry = select_reporting_guidelines.load_registry()
+        topic_id = registry["consort-2025"]["coverage_topics"][0]["id"]
+        coverage = {
+            "schema_version": "1.0",
+            "guideline_id": "consort-2025",
+            "items": [{"topic_id": ["invalid"]}, {"topic_id": topic_id, "status": {}}],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            path = self.write_json(directory, "coverage.json", coverage)
+            issues, summary = select_reporting_guidelines.check_coverage(registry, str(path))
+            self.assertIn("UNKNOWN_COVERAGE_TOPIC", {item.code for item in issues})
+            self.assertIn("INVALID_COVERAGE_STATUS", {item.code for item in issues})
+            self.assertEqual(summary["coverage_status"], "incomplete")
+            coverage["guideline_id"] = {}
+            self.write_json(directory, "coverage.json", coverage)
+            with self.assertRaises(InputError):
+                select_reporting_guidelines.check_coverage(registry, str(path))
+
     def test_claim_audit_accepts_verified_mappings(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             directory = Path(temporary)

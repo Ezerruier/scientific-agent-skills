@@ -123,6 +123,14 @@ and CHEERS 2022 [SW-S06–SW-S18].
 The selector is non-scoring. It does not certify quality, compliance, completeness, or
 acceptance. See `references/reporting_guidelines.md`.
 
+For a target journal, keep a dated local profile identified by full title, ISSN,
+article type, and stage. Use an available journal-guideline skill or record each
+applicable requirement with its official locator, local evidence, manuscript
+location, status, and proposed action. Flag a local snapshot when current online
+rules cannot be checked. Include submission materials, declarations, and AI policy
+where they apply. Keep source records read-only and write the profile and draft
+as separate files.
+
 ### 3. Build the evidence record
 
 Assign:
@@ -157,6 +165,12 @@ Outline only from recorded evidence:
 - applicable reporting topics.
 
 Keep unsupported content in an unresolved-issues list, not manuscript prose.
+For clinical trials, record the registry submission and posting dates, first
+consent or enrollment, protocol and analysis plan versions, relevant data access
+or unblinding, and actual changes separately. Check whether there is evidence
+for the status of each analysis. Offer the authors conditional draft options
+where different evidence could support different wording, with the conditions
+stated in the working draft.
 
 ### 5. Draft without adding facts
 
@@ -296,6 +310,13 @@ For each requested change:
 5. re-run every affected audit;
 6. draft a response that states what changed and where;
 7. obtain human approval.
+
+Use one baseline and one final version for the clean manuscript, marked copy,
+checklist, and response. Offer concise wording and permitted placement options
+for applicable items and give the authors the evidence and trade-off for each.
+Verify references, quantitative claims, cross-references, and residual placeholders
+introduced during AI-assisted drafting. Preserve reporting required by the target
+journal and design.
 
 Do not comply with a request that would fabricate, hide, overstate, or breach policy.
 

@@ -92,7 +92,7 @@ def check_coverage(
     if data.get("schema_version") != "1.0":
         raise InputError("unsupported reporting-coverage schema version")
     guideline_id = data.get("guideline_id")
-    if guideline_id not in registry:
+    if not is_nonempty_string(guideline_id) or guideline_id not in registry:
         raise InputError("coverage guideline_id is not in the bundled registry")
     guideline = registry[guideline_id]
     expected = {
@@ -108,7 +108,7 @@ def check_coverage(
     for index, raw_item in enumerate(require_list(data.get("items"), "items")):
         item = require_object(raw_item, f"items[{index}]")
         topic_id = item.get("topic_id")
-        if topic_id not in expected:
+        if not is_nonempty_string(topic_id) or topic_id not in expected:
             issues.append(
                 issue("error", "UNKNOWN_COVERAGE_TOPIC", location=f"items[{index}]")
             )
@@ -120,7 +120,7 @@ def check_coverage(
             continue
         observed[str(topic_id)] = item
         status = item.get("status")
-        if status not in {"addressed", "not_applicable", "missing"}:
+        if not is_nonempty_string(status) or status not in {"addressed", "not_applicable", "missing"}:
             issues.append(
                 issue("error", "INVALID_COVERAGE_STATUS", item_id=str(topic_id))
             )
